@@ -1,0 +1,41 @@
+<mat-toolbar color="primary">
+  <button mat-button [routerLink]="['/home']">Home</button>
+  <button mat-button [routerLink]="['/recipe']">Recipe</button>
+
+  <span class="example-spacer"></span>
+
+
+  <mat-menu #userMenu="matMenu">
+    <button mat-menu-item *ngIf="currentUser()?.user">
+      <mat-icon>account_circle</mat-icon>
+      {{ currentUser()?.user?.name }}
+    </button>
+    <button mat-menu-item *ngIf="currentUser()?.user" (click)="logout()">
+      <mat-icon>exit_to_app</mat-icon>
+      Logout
+    </button>
+    <button mat-menu-item *ngIf="!currentUser()?.user" (click)="openRegisterDialog()">
+      <mat-icon>person_add</mat-icon>
+      Register
+    </button>
+    <button mat-menu-item *ngIf="!currentUser()?.user" (click)="openLoginDialog()">
+      <mat-icon>login</mat-icon>
+      Login
+    </button>
+  </mat-menu>
+
+
+  <button mat-button [matMenuTriggerFor]="userMenu" *ngIf="currentUser()?.user">
+    <mat-icon>account_circle</mat-icon>
+    {{ currentUser()?.user?.name }}
+  </button>
+
+  <button mat-button *ngIf="currentUser()?.user?.userRole === 'ADMIN'" [routerLink]="['/recipe']">
+    Meal Panel
+  </button>
+
+
+  <button mat-button [matMenuTriggerFor]="userMenu" *ngIf="!currentUser()?.user">
+    <mat-icon>person</mat-icon> Login/Register
+  </button>
+</mat-toolbar>

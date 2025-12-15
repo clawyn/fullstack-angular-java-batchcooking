@@ -1,0 +1,47 @@
+.create-recipe {
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: 0 auto;
+
+  h3 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .recipe-fields {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+  }
+
+
+  .ingredient-group {
+    display: flex;
+    align-items: stretch;
+    gap: 15px;
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .ingredient-group:not(:last-child) {
+    margin-bottom: 25px;
+  }
+
+  .error-message {
+    color: #b00020;
+    background-color: #fddede;
+    border: 1px solid #b00020;
+    padding: 0.5rem;
+    border-radius: 5px;
+  }
+}

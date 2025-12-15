@@ -1,0 +1,90 @@
+<div class="create-recipe">
+  <h3>Create a recipe</h3>
+
+  <form [formGroup]="recipeForm" (ngSubmit)="submit()">
+
+    <div class="recipe-fields">
+      <p-floatlabel variant="on">
+        <input pInputText id="name" formControlName="name"/>
+        <label for="name">Name</label>
+        <app-form-error [control]="recipeForm.get('name')"></app-form-error>
+      </p-floatlabel>
+
+      <p-floatlabel variant="on">
+        <input pInputText id="description" formControlName="description"/>
+        <label for="description">Description</label>
+        <app-form-error [control]="recipeForm.get('description')"></app-form-error>
+      </p-floatlabel>
+
+      <p-floatlabel>
+        <p-inputNumber
+          id="nbrPeople"
+          formControlName="nbrPeople"
+          mode="decimal"
+          [useGrouping]="false"
+        ></p-inputNumber>
+        <label for="nbrPeople">For People</label>
+        <app-form-error [control]="recipeForm.get('nbrPeople')"></app-form-error>
+      </p-floatlabel>
+    </div>
+
+    <p class="ingredients-title">Ingredients:</p>
+
+    <div formArrayName="ingredients">
+      <div
+        *ngFor="let ingredient of ingredients.controls; let i = index; trackBy: trackByIngredientId"
+        [formGroupName]="i"
+        class="ingredient-group"
+      >
+        <p-floatlabel variant="on">
+          <input pInputText formControlName="name" />
+          <label>Name</label>
+          <app-form-error [control]="ingredient.get('name')"></app-form-error>
+        </p-floatlabel>
+
+        <p-floatlabel>
+          <p-inputNumber
+            formControlName="quantity"
+            mode="decimal"
+            [useGrouping]="false"
+          ></p-inputNumber>
+          <label>Quantity</label>
+          <app-form-error [control]="ingredient.get('quantity')"></app-form-error>
+        </p-floatlabel>
+
+        <p-floatlabel variant="on">
+          <input pInputText formControlName="unit" />
+          <label>Unit</label>
+          <app-form-error [control]="ingredient.get('unit')"></app-form-error>
+        </p-floatlabel>
+
+        <p-button
+          icon="pi pi-trash"
+          severity="danger"
+          class="p-button-text"
+          (click)="removeIngredient(i)"
+          label=""
+        ></p-button>
+      </div>
+    </div>
+
+    <div *ngIf="recipeForm.errors?.['duplicateIngredients']" class="error-message">
+      Deux ingrédients ont le même nom. Veuillez corriger.
+    </div>
+
+    <p-button
+      label="Add ingredient"
+      icon="pi pi-plus"
+      (click)="addIngredient()"
+      [disabled]="!ingredients.at(ingredients.length - 1).valid"
+    ></p-button>
+
+    <div *ngIf="errorMessages.length > 0" class="error-messages">
+      <ul>
+        <li *ngFor="let errorMessage of errorMessages">{{ errorMessage }}</li>
+      </ul>
+    </div>
+
+    <p-button severity="success" label="Create" type="submit"></p-button>
+  </form>
+</div>

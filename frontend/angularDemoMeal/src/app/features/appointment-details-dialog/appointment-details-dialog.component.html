@@ -1,0 +1,23 @@
+<div class="dialog-content">
+  <h5 mat-dialog-title *ngIf="!data.uuid">View Meal Plan</h5>
+  <h5 mat-dialog-title *ngIf="data.uuid">View Meal Plan</h5>
+
+  <div mat-dialog-content>
+
+    <p><strong>Title:</strong> {{ data.title }}</p>
+
+
+    <p><strong>Date:</strong> {{ data.date | date: 'shortDate' }}</p>
+
+  </div>
+
+  <div mat-dialog-actions align="end">
+    <button mat-stroked-button color="warn" (click)="delete()">Supprimer</button>
+    <button mat-stroked-button (click)="onNoClick()">Close</button>
+  </div>
+
+  <!--<div class="path-recipe">
+    <p-button label=" Show recipe " severity="success" routerLink="/recipe/:id"></p-button>
+  </div>-->
+  <p-button label="Show recipe" severity="success" [routerLink]="['/recipe', data.recipeId]"></p-button>
+</div>

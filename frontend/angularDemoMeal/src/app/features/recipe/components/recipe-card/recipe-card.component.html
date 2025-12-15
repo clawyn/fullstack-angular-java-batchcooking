@@ -1,0 +1,36 @@
+<div class="recipe-container">
+  <div class="recipe p-card">
+      <p-card class="recipe-item">
+        <div class="all-card">
+          <h3>{{ recipe.name }}</h3>
+          <br>
+          <p><strong>Description :</strong> {{ recipe.description }}</p>
+        </div>
+        <br/>
+        <p><strong>For people :</strong> {{ recipe.nbrPeople }}</p>
+        <br/>
+        <br/>
+
+        <p><strong>Ingredients :</strong></p>
+        <ul>
+
+            @for (ingredient of recipe.ingredients; track ingredient.id) {
+              <br>
+              {{ ingredient.name }} - Quantity: {{ ingredient.quantity }} - Unit: {{ingredient.unit}}
+              <br>
+            }
+
+
+        </ul>
+        <br/>
+        <div style="display: flex; justify-content: center; gap: 10px;" class="button-display">
+          <button pButton label="Update" class="p-button-primary" (click)="update(recipe.id)"></button>
+
+          <button pButton label="Delete" class="p-button-danger" (click)="deleteRecipe(recipe.id)"></button>
+        </div>
+
+
+      </p-card>
+
+  </div>
+</div>

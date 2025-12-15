@@ -1,0 +1,49 @@
+
+<div class="create-mealPlan">
+  <h3>Create a Meal Plan</h3>
+  <form [formGroup]="mealPlanForm" (ngSubmit)="submit()">
+
+    <p-floatlabel variant="on">
+      <input pInputText id="title" formControlName="title"/>
+      <label for="title">Title</label>
+      <app-form-error [control]="mealPlanForm.get('title')"></app-form-error>
+    </p-floatlabel>
+
+    <p-floatlabel>
+      <p-datePicker id="date"
+                    formControlName="date"
+                    [showTime]="true"
+                    dateFormat="yy-mm-dd"
+                    [showIcon]="true">
+      </p-datePicker>
+      <label for="date">Date</label>
+      <app-form-error [control]="mealPlanForm.get('date')"></app-form-error>
+    </p-floatlabel>
+
+    <div class="p-field">
+      <label for="typeOfMeal">Meal type</label>
+      <p-select
+        id="typeOfMeal"
+        [options]="typeOfMeal"
+        formControlName="typeOfMeal"
+        placeholder="Select a type">
+      </p-select>
+      <app-form-error [control]="mealPlanForm.get('typeOfMeal')"></app-form-error>
+    </div>
+
+    <div class="p-field">
+      <label for="recipe">Select a recipe</label>
+      <p-select
+        id="recipe"
+        [options]="recipes"
+        formControlName="recipeId"
+        placeholder="Select a recipe"
+        optionLabel="name"
+        optionValue="id">
+      </p-select>
+      <app-form-error [control]="mealPlanForm.get('recipeId')"></app-form-error>
+    </div>
+
+    <p-button severity="success" label="Create" type="submit" [disabled]="mealPlanForm.invalid"></p-button>
+  </form>
+</div>

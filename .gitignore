@@ -1,0 +1,105 @@
+############################
+# Documentation & divers
+############################
+HELP.md
+
+############################
+# Maven / Java
+############################
+target/
+!/.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+############################
+# Gradle
+############################
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+############################
+# Spring / STS
+############################
+.apt_generated
+.factorypath
+.springBeans
+.sts4-cache
+
+############################
+# IntelliJ IDEA
+############################
+.idea/
+*.iws
+*.iml
+*.ipr
+
+############################
+# Eclipse
+############################
+.project
+.classpath
+.settings/
+
+############################
+# NetBeans
+############################
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+############################
+# VS Code
+############################
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+.shelf/
+.workspace.xml
+/httpRequests/
+/dataSources/
+/dataSources.local.xml
+
+############################
+# Node / Frontend
+############################
+node_modules/
+npm-debug.log
+yarn-error.log
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+############################
+# Angular
+############################
+/.angular/cache
+.sass-cache/
+testem.log
+/coverage
+/typings
+
+############################
+# Autres IDEs
+############################
+.c9/
+*.launch
+*.sublime-workspace
+
+############################
+# Logs & fichiers temporaires
+############################
+/connect.lock
+/libpeerconnection.log
+
+############################
+# OS
+############################
+.DS_Store
+Thumbs.db
