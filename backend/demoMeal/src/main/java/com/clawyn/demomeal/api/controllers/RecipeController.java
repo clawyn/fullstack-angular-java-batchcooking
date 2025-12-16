@@ -60,7 +60,7 @@ public class RecipeController {
     }
 
     @Operation(summary = "Returns a recipe with specified id (if exists)")
-    //@PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR', 'USER')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR', 'USER')")
     @GetMapping("/{id}")
     public ResponseEntity<RecipeDTO> getRecipeById(@PathVariable Long id) {
         try {
@@ -72,7 +72,7 @@ public class RecipeController {
     }
 
     @Operation(summary = "Creates a new recipe")
-    //@PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR')")
     @PostMapping
     public ResponseEntity<?> createRecipe(
             @Valid @RequestBody RecipeForm form
@@ -113,7 +113,7 @@ public class RecipeController {
     }
 
     @Operation(summary = "Deletes a recipe with specified id (if exists)")
-    //@PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteRecipe(@PathVariable Long id) {
         recipeService.deleteById(id);
@@ -121,7 +121,7 @@ public class RecipeController {
     }
 
     @Operation(summary = "Returns all recipe with open status")
-    //@PreAuthorize("hasAuthority('ADMIN') || hasAuthority('MODERATOR')")
+    @PreAuthorize("hasAuthority('ADMIN') || hasAuthority('MODERATOR')")
     @GetMapping("/open")
     public ResponseEntity<CustomPage<RecipeDTO>> getCompletedRecipe(
             @RequestParam(required = false, defaultValue = "1") int page,
@@ -136,7 +136,7 @@ public class RecipeController {
     }
 
     @Operation(summary = "Returns all recipe with isNotOpen status")
-    //@PreAuthorize("hasAuthority('ADMIN') || hasAuthority('MODERATOR')")
+    @PreAuthorize("hasAuthority('ADMIN') || hasAuthority('MODERATOR')")
     @GetMapping("/isNotOpen")
     public ResponseEntity<CustomPage<RecipeDTO>> getUncompletedRecipe(
             @RequestParam(required = false, defaultValue = "1") int page,
@@ -151,7 +151,7 @@ public class RecipeController {
     }
 
     @Operation(summary = "Open a recipe with specified id (if exists)")
-    //@PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR','USER')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR','USER')")
     @PutMapping("/{id}/open")
     public ResponseEntity<String> updateRecipeOpenStatus(@PathVariable Long id, @RequestBody EntityOpenDTO dto) {
         Recipe recipe = new Recipe();
@@ -161,7 +161,7 @@ public class RecipeController {
     }
 
     @Operation(summary = "Updates a recipe with specified id (if exists)")
-    //@PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR')")
     @PutMapping("/{id}")
     public ResponseEntity<?> updateRecipe(
             @PathVariable Long id,

@@ -34,7 +34,7 @@ public class IngredientController {
 
     private final IngredientService ingredientService;
 
-    //@PreAuthorize("hasAnyAuthority('ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ADMIN')")
     @Operation(summary = "Returns all Ingredients")
     @GetMapping
     public ResponseEntity<CustomPage<IngredientDTO>> getAllIngredient(
@@ -49,7 +49,7 @@ public class IngredientController {
         return ResponseEntity.ok(result);
     }
 
-    //@PreAuthorize("hasAnyAuthority('ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ADMIN')")
     @Operation(summary = "Returns a Ingredient with specified id")
     @GetMapping("/{id}")
     public ResponseEntity<IngredientDTO> getIngredientById(@PathVariable Long id) {
@@ -62,7 +62,7 @@ public class IngredientController {
     }
 
 
-    //@PreAuthorize("hasAnyAuthority('ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ADMIN')")
     @Operation(summary = "Creates a new Ingredient")
     @PostMapping
     public ResponseEntity<IngredientDTO> createIngredient(
@@ -74,7 +74,7 @@ public class IngredientController {
     }
 
     @Operation(summary = "Deletes a ingredient with specified id (if exists)")
-    //@PreAuthorize("hasAnyAuthority('ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteIngredient(@PathVariable Long id) {
         ingredientService.deleteById(id);
@@ -82,7 +82,7 @@ public class IngredientController {
     }
 
     @Operation(summary = "Updates a ingredient with specified id (if exists)")
-    //@PreAuthorize("hasAnyAuthority('ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ADMIN')")
     @PutMapping("/{id}")
     public ResponseEntity<IngredientDTO> updateIngredient(
             @PathVariable Long id,
@@ -95,7 +95,7 @@ public class IngredientController {
     }
 
     @Operation(summary = "Returns all ingredient with open status")
-    //@PreAuthorize("hasAuthority('ADMIN') || hasAuthority('MODERATOR')")
+    @PreAuthorize("hasAuthority('ADMIN') || hasAuthority('MODERATOR')")
     @GetMapping("/open")
     public ResponseEntity<CustomPage<IngredientDTO>> getCompletedIngredient(
             @RequestParam(required = false, defaultValue = "1") int page,
@@ -110,7 +110,7 @@ public class IngredientController {
     }
 
     @Operation(summary = "Returns all ingredient with isNotOpen status")
-    //@PreAuthorize("hasAuthority('ADMIN') || hasAuthority('MODERATOR')")
+    @PreAuthorize("hasAuthority('ADMIN') || hasAuthority('MODERATOR')")
     @GetMapping("/isNotOpen")
     public ResponseEntity<CustomPage<IngredientDTO>> getUncompletedIngredient(
             @RequestParam(required = false, defaultValue = "1") int page,
@@ -125,7 +125,7 @@ public class IngredientController {
     }
 
     @Operation(summary = "Open a meal plan with specified id (if exists)")
-    //@PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'USER')")
     @PutMapping("/{id}/open")
     public ResponseEntity<String> updateIngredientOpenStatus(@PathVariable Long id, @RequestBody EntityOpenDTO dto) {
         Ingredient ingredient = new Ingredient();

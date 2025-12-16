@@ -13,7 +13,7 @@ export const routes: Routes = [
     path: 'all-users',
     loadComponent: () =>
       import('./features/user/pages/user-index/user-index.component').then(m => m.UserIndexComponent),
-    //canActivate: [isAdminGuard],
+    canActivate: [isAdminGuard],
     resolve: {users: userResolver}
   },
   {
@@ -40,12 +40,12 @@ export const routes: Routes = [
   {
     path: 'recipe/create',
     loadComponent: () => import('./features/recipe/pages/recipe-create/recipe-create.component').then(m => m.RecipeCreateComponent),
-    //canActivate: [isConnectedGuard]
+    canActivate: [isConnectedGuard]
   },
   {
     path: 'recipe/update/:id',
     loadComponent: () => import('./features/recipe/components/recipe-update/recipe-update.component').then(m => m.RecipeUpdateComponent),
-    //canActivate: [isConnectedGuard]
+    canActivate: [isConnectedGuard]
   },
   {
     path: 'recipe/:id',
@@ -54,7 +54,7 @@ export const routes: Routes = [
   {
     path: 'mealPlan/create',
     loadComponent: () => import('./features/meal-plan/pages/meal-plan-create/meal-plan-create.component').then(m => m.MealPlanCreateComponent),
-    //canActivate: [isConnectedGuard]
+    canActivate: [isConnectedGuard]
   },
 
 ];

@@ -30,7 +30,7 @@ public class MealPlanController {
     private final RecipeService recipeService;
 
     @Operation(summary = "Returns all meal Plans")
-    //@PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR', 'USER')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR', 'USER')")
     @GetMapping
     public ResponseEntity<List<MealPlanDTO>> getAllMealPlans() {
         List<MealPlan> mealPlans = mealPlanService.findAll();
@@ -41,7 +41,7 @@ public class MealPlanController {
     }
 
     @Operation(summary = "Returns a mealPlans with specified id")
-    //@PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR', 'USER')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR', 'USER')")
     @GetMapping("/{id}")
     public ResponseEntity<MealPlanDTO> getMealPlanById(@PathVariable Long id) {
         try {
@@ -53,7 +53,7 @@ public class MealPlanController {
     }
 
     @Operation(summary = "Updates a mealPlan details with specified id")
-    //@PreAuthorize("hasAnyAuthority('ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ADMIN')")
     @PutMapping("/{id}")
     public ResponseEntity<MealPlanDTO> updateMealPlan(
             @PathVariable Long id,
@@ -65,7 +65,7 @@ public class MealPlanController {
         return ResponseEntity.noContent().build();
     }
 
-    //@PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR')")
     @Operation(summary = "Creates a new meal plan")
     @PostMapping
     public ResponseEntity<MealPlanDTO> createMealPlan(
@@ -83,7 +83,7 @@ public class MealPlanController {
     }
 
     @Operation(summary = "Deletes a meal plan with specified id (if exists)")
-    //@PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteMealPlan(@PathVariable Long id) {
         mealPlanService.deleteById(id);
@@ -92,7 +92,7 @@ public class MealPlanController {
 
 
     @Operation(summary = "Returns all MealPlan with isNotOpen status")
-    //@PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR')")
     @GetMapping("/isNotOpen")
     public ResponseEntity<CustomPage<MealPlanDTO>> getUncompletedMealPlan(
             @RequestParam(required = false, defaultValue = "1") int page,
@@ -107,7 +107,7 @@ public class MealPlanController {
     }
 
     @Operation(summary = "Returns all MealPlan with open status")
-    //@PreAuthorize("hasAuthority('ADMIN') || hasAuthority('MODERATOR')")
+    @PreAuthorize("hasAuthority('ADMIN') || hasAuthority('MODERATOR')")
     @GetMapping("/open")
     public ResponseEntity<CustomPage<MealPlanDTO>> getCompletedMealPlan(
             @RequestParam(required = false, defaultValue = "1") int page,
@@ -122,7 +122,7 @@ public class MealPlanController {
     }
 
     @Operation(summary = "Open a meal plan with specified id (if exists)")
-    //@PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR','USER')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'MODERATOR','USER')")
     @PutMapping("/{id}/open")
     public ResponseEntity<String> updateMealPlanOpenStatus(@PathVariable Long id, @RequestBody EntityOpenDTO dto) {
         MealPlan mealPlan = new MealPlan();

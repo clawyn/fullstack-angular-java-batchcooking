@@ -271,7 +271,7 @@ export class CalendarComponent {
     this.openDialog();
 
 
-    /*if (!this.currentUser()) {
+    if (!this.currentUser()) {
 
       this.dialog.open(LoginComponent, {
         width: '400px',
@@ -287,7 +287,7 @@ export class CalendarComponent {
       this.selectedStartTime = startTime;
       this.openDialog();
 
-    }*/
+    }
 
 
 
